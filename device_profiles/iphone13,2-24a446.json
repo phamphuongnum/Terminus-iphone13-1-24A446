@@ -68,10 +68,25 @@
   "machine": "iPhone13,2",
   "notes": [
     "Profile copied from the runtime-validated iPhone13,1/24A446 profile: the 24A446 kernelcache is byte-identical across the iPhone13,x family (same kernelcache SHA-256), so all addresses, ANE subtype 4 geometry, h13 carriers and capabilities 0xbff carry over unchanged.",
-    "Pending on-device validation on a physical iPhone 12 (iPhone13,2) on iOS 27.0.1 (24A446): run RUN TESTS and record kernel base/slide and KRW probe results here before marking runtime_validated."
+    "Runtime-validated on a physical iPhone 12 (iPhone13,2) on iOS 27.0.1 (24A446) on 2026-12-27: RUN TESTS passed with KASLR PASS, write64_exact PASS, KBULK PROBE PASS and KRW_API PROBE PASS (kernel I/O conformance passed), capabilities 0xbff. IPA built by GitHub Actions run 52066835479 on this fork and signed with a personal certificate. KRW only; RemoteCall/demo not tested on this device."
   ],
-  "runtime_validated": false,
+  "runtime_validated": true,
+  "runtime_validation": {
+    "ack_restored": 1,
+    "bulk_probe": "KRW_API PROBE PASS",
+    "bulk_total_ms": 5618,
+    "bulk_windows": 38,
+    "capabilities": "0xbff",
+    "controls_rearmed": 1,
+    "date": "2026-12-27",
+    "device": "iPhone 12 (iPhone13,2)",
+    "kernel_base": "0xfffffff03c99c000",
+    "kernel_slide": "0x35990000",
+    "os": "iOS 27.0.1 (24A446)",
+    "pointer_restored": 1,
+    "proof": "KBULK PROBE PASS; kernel I/O conformance passed"
+  },
   "schema": 1,
-  "status": "not-runtime-validated",
-  "templates_validated": false
+  "status": "runtime-validated",
+  "templates_validated": true
 }
