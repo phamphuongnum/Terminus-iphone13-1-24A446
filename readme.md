@@ -118,6 +118,7 @@ Terminus has been tested on these device/build pairs:
 | iPhone 11 Pro (`iPhone12,3`) | 27.2.1 | `24B156` |
 | **iPhone 12 mini** (`iPhone13,1`) | 27.0 | `24A437` |
 | **iPhone 12 mini** (`iPhone13,1`) | 27.0.1 | `24A446` |
+| iPhone 12 (`iPhone13,2`, not yet runtime-validated) | 27.0.1 | `24A446` |
 | iPhone SE (2nd generation, `iPhone12,8`) | 27.0.1 | `24A446` |
 | iPhone SE (2nd generation, `iPhone12,8`) | 27.2.1 | `24B156` |
 | iPhone 18 Pro (`iPhone19,2`) | 27.0.1 | `24A446` |
