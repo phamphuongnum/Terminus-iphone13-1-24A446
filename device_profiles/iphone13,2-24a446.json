@@ -1,0 +1,77 @@
+{
+  "addresses": {
+    "bulk_read_ack_control_base": "0xfffffff00acac118",
+    "bulk_read_ack_data_base": "0xfffffff00ad397f0",
+    "bulk_read_control_base": "0xfffffff00acac1e0",
+    "bulk_read_data_base": "0xfffffff00ad398ec",
+    "host_vm_info64_control_base": "0xfffffff00acac0f0",
+    "host_vm_info64_data_base": "0xfffffff00ad39650",
+    "host_vm_info64_size": "0x1a0",
+    "image_size": "0x3eb4000",
+    "scratch_base": "0xfffffff00ad79000",
+    "scratch_size": "0x3000",
+    "static_kernel_base": "0xfffffff00700c000",
+    "text_exec_base": "0xfffffff00a158000",
+    "text_exec_probe_size": "0x100000",
+    "trace_ring_base": "0xfffffff00ae806f0",
+    "trace_ring_counter": "0xfffffff00ae986f0"
+  },
+  "ane_interface": "com.apple.driver.AppleH11ANEInterface",
+  "build": "24A446",
+  "evidence": {
+    "bulk_flavor_3_table_index": 7,
+    "bulk_flavor_5_table_index": 2,
+    "exact_callee_saved_planes": [
+      97,
+      98,
+      103,
+      104
+    ],
+    "exact_caller_procedure_planes": [
+      163,
+      164
+    ],
+    "graphics_data_base": "0xfffffff00ae7bcc8",
+    "graphics_data_size": "0x1ca48",
+    "host_stats_signature": "0xfffffff00a1a38a8",
+    "host_stats_variant": "umull",
+    "hwx_cpu_subtype": 4,
+    "kernel_data_bss_end": "0xfffffff00ad78fc8",
+    "kernel_data_segment_end": "0xfffffff00ad7c000",
+    "read_context_planes": [
+      251,
+      252
+    ],
+    "read_post_object_link_offset": "0x2710",
+    "read_sink_planes": [
+      237,
+      238
+    ],
+    "scratch_derivation": "final page-aligned 0x3000 bytes of the kernel __DATA linker padding after __bss; __bss ends 0xfffffff00ad78fc8 and the writable segment ends 0xfffffff00ad7c000",
+    "trace_counter_offset": "0x1ca28",
+    "trace_ring_offset": "0x4a28",
+    "write_sink_planes": [
+      93,
+      94
+    ],
+    "zero_sink_planes": [
+      105,
+      106
+    ]
+  },
+  "firmware": {
+    "ipsw_url": "https://updates.cdn-apple.com/2026FallFCS/8cd410bb-bddb-4483-8638-ac75d2c5e944/iPhone13,2,iPhone13,3_27.0.1_24A446_Restore.ipsw",
+    "kernelcache_member": "kernelcache.release.iphone13 (IM4P krnl, LZFSE bvx2 decoded fileset 66,535,424 bytes)",
+    "kernelcache_sha256": "76e0da7892f11a1ff7265cf217306c1211434682a2f398f6bfd7a042d7611fd4"
+  },
+  "kernel_sha256": "76e0da7892f11a1ff7265cf217306c1211434682a2f398f6bfd7a042d7611fd4",
+  "machine": "iPhone13,2",
+  "notes": [
+    "Profile copied from the runtime-validated iPhone13,1/24A446 profile: the 24A446 kernelcache is byte-identical across the iPhone13,x family (same kernelcache SHA-256), so all addresses, ANE subtype 4 geometry, h13 carriers and capabilities 0xbff carry over unchanged.",
+    "Pending on-device validation on a physical iPhone 12 (iPhone13,2) on iOS 27.0.1 (24A446): run RUN TESTS and record kernel base/slide and KRW probe results here before marking runtime_validated."
+  ],
+  "runtime_validated": false,
+  "schema": 1,
+  "status": "not-runtime-validated",
+  "templates_validated": false
+}
