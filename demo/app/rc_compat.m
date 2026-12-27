@@ -26,8 +26,10 @@ static BOOL RCCurrentTargetIs13A437(void)
     }
     // 24A437 (27.0) and 24A446 (27.0.1) share a byte-identical A14 kernel
     // and AppleH11ANEInterface, so the H13 kernel-structure layout is shared.
-    return strcmp(machine, "iPhone13,1") == 0 &&
-        (strcmp(build, "24A437") == 0 || strcmp(build, "24A446") == 0);
+    return (strcmp(machine, "iPhone13,1") == 0 &&
+        (strcmp(build, "24A437") == 0 || strcmp(build, "24A446") == 0)) ||
+        (strcmp(machine, "iPhone13,2") == 0 &&
+        strcmp(build, "24A446") == 0);
 }
 
 BOOL rc_demo_supported(void)
@@ -48,6 +50,10 @@ BOOL rc_demo_supported(void)
     // that caused the earlier load/unload deadlocks.
     if (strcmp(machine, "iPhone13,1") == 0 &&
         (strcmp(build, "24A437") == 0 || strcmp(build, "24A446") == 0)) {
+        return YES;
+    }
+    if (strcmp(machine, "iPhone13,2") == 0 &&
+        strcmp(build, "24A446") == 0) {
         return YES;
     }
     return strcmp(machine, "iPhone12,8") == 0 &&
