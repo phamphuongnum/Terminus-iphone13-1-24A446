@@ -70,8 +70,10 @@ static NSString *KRWSysctlString(const char *name);
 static NSString *KRWCloneArchitecture(void) {
     NSString *machine = KRWSysctlString("hw.machine");
     NSString *build = KRWSysctlString("kern.osversion");
-    if ([machine isEqualToString:@"iPhone13,1"] &&
-        ([build isEqualToString:@"24A437"] ||
+    if (([machine isEqualToString:@"iPhone13,1"] &&
+         ([build isEqualToString:@"24A437"] ||
+          [build isEqualToString:@"24A446"])) ||
+        ([machine isEqualToString:@"iPhone13,2"] &&
          [build isEqualToString:@"24A446"])) {
         return @"h13";
     }
@@ -146,7 +148,9 @@ static BOOL KRWNeedsH12CloneTransport(void) {
           [build isEqualToString:@"24B156"])) ||
         ([machine isEqualToString:@"iPhone13,1"] &&
          ([build isEqualToString:@"24A437"] ||
-          [build isEqualToString:@"24A446"]));
+          [build isEqualToString:@"24A446"])) ||
+        ([machine isEqualToString:@"iPhone13,2"] &&
+         [build isEqualToString:@"24A446"]);
 }
 
 static BOOL KRWNeedsLegacyMPSDialectVersion(void) {
@@ -157,7 +161,9 @@ static BOOL KRWNeedsLegacyMPSDialectVersion(void) {
             [KRWSysctlString("kern.osversion") isEqualToString:@"24A446"]) ||
         ([KRWSysctlString("hw.machine") isEqualToString:@"iPhone13,1"] &&
          ([KRWSysctlString("kern.osversion") isEqualToString:@"24A437"] ||
-          [KRWSysctlString("kern.osversion") isEqualToString:@"24A446"]));
+          [KRWSysctlString("kern.osversion") isEqualToString:@"24A446"])) ||
+        ([KRWSysctlString("hw.machine") isEqualToString:@"iPhone13,2"] &&
+         [KRWSysctlString("kern.osversion") isEqualToString:@"24A446"]);
 }
 
 static NSLock *KRWLoadJournalLock(void) {
