@@ -118,7 +118,7 @@ Terminus has been tested on these device/build pairs:
 | iPhone 11 Pro (`iPhone12,3`) | 27.2.1 | `24B156` |
 | **iPhone 12 mini** (`iPhone13,1`) | 27.0 | `24A437` |
 | **iPhone 12 mini** (`iPhone13,1`) | 27.0.1 | `24A446` |
-| iPhone 12 (`iPhone13,2`, not yet runtime-validated) | 27.0.1 | `24A446` |
+| **iPhone 12** (`iPhone13,2`) | 27.0.1 | `24A446` |
 | iPhone SE (2nd generation, `iPhone12,8`) | 27.0.1 | `24A446` |
 | iPhone SE (2nd generation, `iPhone12,8`) | 27.2.1 | `24B156` |
 | iPhone 18 Pro (`iPhone19,2`) | 27.0.1 | `24A446` |
@@ -145,6 +145,11 @@ Runtime validation includes:
   I/O conformance passed, capabilities `0xbff`.  The 24A446 kernelcache differs
   from 24A437 in only 6236 bytes across 15 peripheral kexts, while
   `com.apple.kernel` and `AppleH11ANEInterface` are byte-identical.
+- `iPhone13,2` / `24A446`: verified on a physical iPhone 12 (2026-12-27):
+  profile copied from iPhone13,1 (byte-identical 24A446 kernelcache), kernel
+  base `0xfffffff03c99c000`, slide `0x35990000`, KBULK probe and kernel I/O
+  conformance passed, capabilities `0xbff`. KRW only; RemoteCall not tested
+  on this device yet.
 
 ### iPhone 12 mini (`iPhone13,1`, `24A437` / `24A446`)
 
